@@ -1,0 +1,925 @@
+<!doctype html>
+<html lang="bn">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Sports Quiz</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+
+      :root {
+        --bg: #f2f5f1;
+        --surface: #ffffff;
+        --surface-2: #e8eee7;
+        --ink: #16241b;
+        --ink-soft: #43544a;
+        --line: #d3ddd2;
+        --green: #177245;
+        --green-deep: #0e4d2d;
+        --amber: #e8930c;
+        --amber-ink: #7a4a00;
+        --red: #c0392b;
+        --timer-track: #dce5da;
+        --shadow: 0 10px 30px rgba(14, 60, 35, 0.10);
+        --radius: 18px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0c1510;
+          --surface: #152219;
+          --surface-2: #1d2f22;
+          --ink: #eef5ee;
+          --ink-soft: #a9bfae;
+          --line: #2b4232;
+          --green: #3fbf7f;
+          --green-deep: #2ea868;
+          --amber: #f5a623;
+          --amber-ink: #ffd58a;
+          --red: #ff7a6b;
+          --timer-track: #243829;
+          --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        font-family: "Hind Siliguri", system-ui, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1, h2, h3, .display { font-family: "Baloo Da 2", "Hind Siliguri", sans-serif; }
+
+      .wrap { max-width: 880px; margin: 0 auto; padding: 20px 18px 56px; }
+
+      /* ---------- Home ---------- */
+      .home-top { display: flex; justify-content: flex-end; align-items: center; margin: 0 0 4px; }
+      .admin-corner {
+        font: inherit; font-size: .88rem; font-weight: 600; line-height: 1;
+        color: var(--ink-soft); background: var(--surface);
+        border: 1px solid var(--line); border-radius: 999px;
+        padding: 7px 14px; min-height: 32px; cursor: pointer;
+        letter-spacing: .01em;
+        transition: color .15s ease, border-color .15s ease, background .15s ease;
+      }
+      .admin-corner:hover { color: var(--green); border-color: var(--green); background: color-mix(in srgb, var(--green) 6%, var(--surface)); }
+      .hero { margin: 10px 0 26px; }
+      .hero h1 { font-size: clamp(2rem, 6vw, 3rem); font-weight: 800; line-height: 1.15; margin: 0 0 8px; }
+      .hero p { margin: 0; color: var(--ink-soft); font-size: 1.05rem; max-width: 34rem; }
+
+      .cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+      .cat {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 18px;
+        box-shadow: var(--shadow);
+        display: flex; flex-direction: column; gap: 12px;
+      }
+      .cat-top { display: flex; align-items: center; gap: 12px; }
+      .mono {
+        width: 46px; height: 46px; flex: none;
+        display: grid; place-items: center;
+        border-radius: 12px;
+        font-family: "Baloo Da 2", sans-serif; font-weight: 700; font-size: 1.15rem;
+        color: #fff;
+      }
+      .m-bangla { background: #b3541e; }
+      .m-english { background: #1f618d; }
+      .m-gk { background: #6c3483; }
+      .m-sports { background: var(--green); }
+      .m-history { background: #8a6d1a; }
+      .cat h2 { font-size: 1.25rem; margin: 0; line-height: 1.3; }
+      .cat .meta { color: var(--ink-soft); font-size: 0.92rem; margin: 0; }
+      .badge {
+        display: inline-block; font-size: 0.8rem; font-weight: 600;
+        padding: 2px 10px; border-radius: 999px;
+        background: var(--surface-2); color: var(--ink-soft);
+      }
+      .badge.ready { background: var(--green); color: #fff; }
+      .cat-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+
+      .btn {
+        font-family: inherit; font-size: 1rem; font-weight: 600;
+        border-radius: 12px; border: 1px solid transparent;
+        padding: 10px 18px; cursor: pointer; min-height: 44px;
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        transition: transform .12s ease, background .12s ease;
+      }
+      .btn:active { transform: scale(.97); }
+      .btn-primary { background: var(--green); color: #fff; }
+      .btn-primary:hover { background: var(--green-deep); }
+      .btn-ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+      .btn-ghost:hover { background: var(--surface-2); }
+      .btn-amber { background: var(--amber); color: #201300; }
+      .btn[disabled] { opacity: .45; cursor: not-allowed; }
+      .cat.pending { opacity: .75; box-shadow: none; }
+
+      .note { margin-top: 22px; color: var(--ink-soft); font-size: .95rem; }
+
+      /* ---------- Admin / teacher panel (opened via corner "অ্যাডমিন" text or ?admin) ---------- */
+      .admin-head h2 { font-size: 1.8rem; margin: 4px 0 4px; }
+      .admin-head .sub { color: var(--ink-soft); margin: 0 0 6px; max-width: 38rem; }
+      .admin-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; }
+      .admin-tab {
+        font: inherit; font-weight: 700; font-size: .98rem; cursor: pointer;
+        padding: 10px 18px; border-radius: 999px; min-height: 44px;
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+      }
+      .admin-tab.active { background: var(--green); border-color: var(--green); color: #fff; }
+      .admin-pane { display: none; }
+      .admin-pane.active { display: block; }
+      .format-box {
+        background: var(--surface-2); border-radius: 12px; padding: 14px 16px; margin: 0 0 16px;
+        font-size: .94rem;
+      }
+      .format-box p { margin: 0 0 8px; }
+      .format-box pre {
+        margin: 0; white-space: pre-wrap; word-break: break-word; font-family: inherit;
+        background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; line-height: 1.6;
+      }
+      .bulk-count { color: var(--ink-soft); font-size: .92rem; margin: 6px 0 0; }
+      .vercel-box { margin-top: 28px; }
+      .vercel-box ol { margin: 8px 0 0; padding-left: 22px; }
+      .vercel-box li { margin-bottom: 6px; }
+      .vercel-box code { background: var(--surface-2); padding: 1px 7px; border-radius: 6px; font-size: .92em; }
+
+      /* ---------- Add-question form ---------- */
+      .add-card {
+        margin-top: 28px;
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); box-shadow: var(--shadow);
+        padding: clamp(18px, 4vw, 28px);
+      }
+      .add-card h2 { font-size: 1.5rem; margin: 0 0 4px; }
+      .add-card .sub { color: var(--ink-soft); margin: 0 0 18px; font-size: .98rem; }
+      .field { margin-bottom: 14px; }
+      .field label { display: block; font-weight: 700; margin-bottom: 6px; font-size: .98rem; }
+      .field select, .field textarea, .field input[type="text"] {
+        width: 100%; font: inherit; color: var(--ink);
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: 12px; padding: 10px 14px; min-height: 48px;
+      }
+      .field textarea { resize: vertical; line-height: 1.55; }
+      .field select:focus, .field textarea:focus, .field input[type="text"]:focus {
+        outline: 2px solid var(--green); outline-offset: 1px; border-color: var(--green);
+      }
+      .form-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 4px; }
+      .feedback { margin: 14px 0 0; font-weight: 600; display: none; }
+      .feedback.ok { display: block; color: var(--green); }
+      .feedback.err { display: block; color: var(--red); }
+      .added-list { margin-top: 18px; display: none; }
+      .added-list.show { display: block; }
+      .added-list h3 { font-size: 1.05rem; margin: 0 0 8px; }
+      .added-list ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+      .added-list li {
+        background: var(--surface-2); border-radius: 10px; padding: 10px 14px;
+        font-size: .95rem; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap;
+      }
+      .added-list .tag { font-weight: 700; color: var(--green); flex: none; }
+      .export-row {
+        margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line);
+        display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+      }
+      .export-row .hint { color: var(--ink-soft); font-size: .92rem; flex: 1 1 220px; margin: 0; }
+
+      /* ---------- Quiz ---------- */
+      .quiz-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+      .quiz-head .catname { font-weight: 700; font-size: 1.05rem; }
+      .progress-label { color: var(--ink-soft); font-weight: 600; }
+      .progress-bar { height: 8px; background: var(--timer-track); border-radius: 999px; overflow: hidden; margin: 12px 0 22px; }
+      .progress-fill { height: 100%; background: var(--green); border-radius: 999px; transition: width .3s ease; }
+
+      .qcard {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: 22px; box-shadow: var(--shadow);
+        padding: clamp(20px, 5vw, 40px);
+      }
+      .timer-row { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
+      .timer-ring { position: relative; width: 76px; height: 76px; flex: none; }
+      .timer-ring svg { transform: rotate(-90deg); display: block; }
+      .timer-ring .track { stroke: var(--timer-track); }
+      .timer-ring .fill { stroke: var(--green); transition: stroke .2s; }
+      .timer-ring.low .fill { stroke: var(--red); }
+      .timer-num {
+        position: absolute; inset: 0; display: grid; place-items: center;
+        font-family: "Baloo Da 2", sans-serif; font-weight: 800; font-size: 1.7rem;
+      }
+      .timer-ring.low .timer-num { color: var(--red); }
+      .timer-caption { color: var(--ink-soft); font-size: .95rem; }
+      .timer-caption strong { color: var(--ink); }
+
+      .qnum { color: var(--amber-ink); font-weight: 700; font-size: .95rem; letter-spacing: .02em; margin: 0 0 6px; }
+      .qtext { font-size: clamp(1.45rem, 4.5vw, 2.1rem); font-weight: 700; line-height: 1.45; margin: 0; font-family: "Baloo Da 2", "Hind Siliguri", sans-serif; }
+
+      .answer {
+        margin-top: 24px; border-radius: 14px; padding: 16px 18px;
+        background: var(--surface-2); border: 1px dashed var(--line);
+        min-height: 64px; display: flex; align-items: center;
+      }
+      .answer .placeholder { color: var(--ink-soft); }
+      .answer.revealed { border-style: solid; border-color: var(--green); background: color-mix(in srgb, var(--green) 10%, var(--surface)); }
+      .answer .ans-label { font-weight: 700; color: var(--green); margin-right: 8px; flex: none; }
+      .answer .ans-text { font-size: 1.2rem; font-weight: 600; }
+      .answer.hidden-ans .ans-text, .answer.hidden-ans .ans-label { visibility: hidden; }
+
+      .quiz-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+      .quiz-actions .btn { flex: 1 1 160px; min-height: 52px; font-size: 1.05rem; }
+      .backlink {
+        background: none; border: none; color: var(--ink-soft); font: inherit; font-weight: 600;
+        cursor: pointer; padding: 8px 4px; min-height: 40px;
+      }
+      .backlink:hover { color: var(--ink); }
+
+      .done { text-align: center; padding: 30px 10px; }
+      .done h2 { font-size: 2rem; margin: 0 0 8px; }
+      .done p { color: var(--ink-soft); margin: 0 0 22px; }
+      .done .quiz-actions { max-width: 480px; margin: 0 auto; }
+
+      /* ---------- Slides / text view ---------- */
+      .slides-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 6px; }
+      .slides-head h2 { font-size: 1.7rem; margin: 0; }
+      .slides-sub { color: var(--ink-soft); margin: 0 0 20px; }
+      .slide-list { display: grid; gap: 12px; }
+      .slide-item {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+        padding: 18px 20px; box-shadow: var(--shadow);
+        display: flex; gap: 14px;
+      }
+      .slide-item .no {
+        flex: none; width: 38px; height: 38px; border-radius: 50%;
+        background: var(--green); color: #fff; font-weight: 700;
+        display: grid; place-items: center; font-family: "Baloo Da 2", sans-serif;
+      }
+      .slide-item .q { font-weight: 600; font-size: 1.08rem; margin: 2px 0 6px; }
+      .slide-item .a { color: var(--ink-soft); margin: 0; }
+      .slide-item .a strong { color: var(--green); }
+      body.answers-hidden .slide-item .a { display: none; }
+
+      .view { display: none; }
+      .view.active { display: block; }
+
+      @media (prefers-reduced-motion: reduce) {
+        * { transition: none !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+
+      <!-- ============ HOME / CATEGORIES ============ -->
+      <section id="view-home" class="view active">
+        <div class="home-top">
+          <button class="admin-corner" id="btn-admin-corner" type="button" title="প্রশ্ন যোগ করার প্যানেল খুলুন">অ্যাডমিন</button>
+        </div>
+        <div class="hero">
+          <h1>কুইজ প্রেজেন্টেশন</h1>
+          <p>ক্যাটাগরি বেছে নাও — প্রশ্ন একটা করে আসবে, প্রতিটার জন্য সময় ১০ সেকেন্ড। সময় শেষ হলে উত্তর নিজে থেকে দেখা যাবে।</p>
+        </div>
+
+        <div class="cat-grid" id="cat-grid"></div>
+      </section>
+
+      <!-- ============ TEACHER / ADMIN PANEL ============ -->
+      <section id="view-admin" class="view">
+        <button class="backlink" id="btn-admin-back" type="button">← কুইজে ফিরে যাও</button>
+        <div class="admin-head">
+          <h2>শিক্ষক প্যানেল — প্রশ্ন পরিচালনা</h2>
+          <p class="sub">হোম পেজের ডানদিকের কোণায় থাকা ছোট্ট <strong>“অ্যাডমিন”</strong> লেখায় ক্লিক করলেই এই প্যানেল খোলে — আলাদা কোনো পেজ নেই, একই পেজের ভেতরেই সব। এখান থেকে একটা করে বা একসাথে অনেকগুলো প্রশ্ন বসাতে পারো। যোগ করা প্রশ্ন সাথে সাথে কুইজে চলে আসবে।</p>
+        </div>
+
+        <div class="admin-tabs" role="tablist">
+          <button class="admin-tab active" id="tab-bulk" type="button">একসাথে সব প্রশ্ন বসাও</button>
+          <button class="admin-tab" id="tab-single" type="button">একটা করে যোগ করো</button>
+        </div>
+
+        <!-- Bulk paste pane -->
+        <div class="admin-pane active" id="pane-bulk">
+          <div class="add-card">
+            <h2>একসাথে কপি-পেস্ট করে প্রশ্ন বসাও</h2>
+            <p class="sub">Word, নোট বা যেকোনো জায়গা থেকে সব প্রশ্ন একবারে কপি করে নিচের বাক্সে পেস্ট করো — এক ক্লিকেই সবগুলো কুইজে চলে আসবে। ১০০টি প্রশ্নও একবারে বসানো যাবে।</p>
+
+            <div class="format-box">
+              <p><strong>কীভাবে সাজাবে:</strong> প্রতিটা প্রশ্নের জন্য প্রথম লাইনে প্রশ্ন, পরের লাইনে উত্তর, তারপর একটা ফাঁকা লাইন দিয়ে পরের প্রশ্ন। অথবা প্রতি লাইনে <strong>প্রশ্ন | উত্তর</strong> এভাবেও লেখা যাবে।</p>
+              <pre>বাংলাদেশের জাতীয় খেলা কোনটি?
+কাবাডি
+
+বিশ্বকাপ ফুটবল শুরু হয় কত সালে?
+১৯৩০ সালে
+
+অলিম্পিক পতাকায় কয়টি রিং থাকে? | ৫টি</pre>
+            </div>
+
+            <form id="bulk-form" novalidate>
+              <div class="field">
+                <label for="bulk-cat">কোন ক্যাটাগরিতে বসাবে?</label>
+                <select id="bulk-cat"></select>
+              </div>
+              <div class="field">
+                <label for="bulk-text">সব প্রশ্ন এখানে পেস্ট করো</label>
+                <textarea id="bulk-text" rows="12" placeholder="এখানে সব প্রশ্ন কপি-পেস্ট করো…"></textarea>
+                <p class="bulk-count" id="bulk-count">পেস্ট করলেই এখানে দেখা যাবে কয়টি প্রশ্ন পাওয়া গেছে।</p>
+              </div>
+              <div class="form-actions">
+                <button class="btn btn-primary" type="submit">সব প্রশ্ন যোগ করো</button>
+                <button class="btn btn-ghost" type="button" id="btn-bulk-sample">নমুনা দিয়ে দেখো</button>
+                <button class="btn btn-ghost" type="button" id="btn-bulk-clear">বাক্স খালি করো</button>
+                <button class="btn btn-ghost" type="button" id="btn-play-bulk" style="display:none">এই ক্যাটাগরির কুইজ শুরু করো</button>
+              </div>
+              <p class="feedback" id="bulk-feedback" role="status"></p>
+            </form>
+          </div>
+        </div>
+
+        <!-- Single add pane -->
+        <div class="admin-pane" id="pane-single">
+          <div class="add-card">
+            <h2>প্রশ্ন যোগ করুন</h2>
+            <p class="sub">ক্যাটাগরি বেছে নিয়ে প্রশ্ন আর উত্তর লিখলেই সেটা সাথে সাথে কুইজে চলে আসবে — ওই ক্যাটাগরির কার্ডে "কুইজ শুরু করো" বাটন চালু হয়ে যাবে।</p>
+
+            <form id="add-form" novalidate>
+              <div class="field">
+                <label for="add-cat">ক্যাটাগরি</label>
+                <select id="add-cat"></select>
+              </div>
+              <div class="field">
+                <label for="add-q">প্রশ্ন</label>
+                <textarea id="add-q" rows="2" placeholder="যেমন: বাংলাদেশের জাতীয় খেলা কোনটি?"></textarea>
+              </div>
+              <div class="field">
+                <label for="add-a">উত্তর</label>
+                <textarea id="add-a" rows="2" placeholder="যেমন: কাবাডি।"></textarea>
+              </div>
+              <div class="form-actions">
+                <button class="btn btn-primary" type="submit">প্রশ্ন যোগ করো</button>
+                <button class="btn btn-ghost" type="button" id="btn-play-added" style="display:none">এই ক্যাটাগরির কুইজ শুরু করো</button>
+              </div>
+              <p class="feedback" id="add-feedback" role="status"></p>
+            </form>
+          </div>
+        </div>
+
+        <div class="add-card">
+          <div class="added-list" id="added-list" style="margin-top:0">
+            <h3>এই সেশনে যোগ করা প্রশ্ন</h3>
+            <ul id="added-items"></ul>
+          </div>
+          <p class="sub" id="added-empty" style="margin:0">এই সেশনে এখনো কোনো প্রশ্ন যোগ করা হয়নি। উপরে Bulk পেস্ট বা একটা করে যোগ করলেই এখানে তালিকা দেখা যাবে।</p>
+
+          <div class="export-row">
+            <p class="hint">যোগ করা প্রশ্ন শুধু এই পেজ খোলা থাকা পর্যন্ত থাকে। স্থায়ীভাবে রাখতে নিচের বাটনে আপডেট করা HTML নামিয়ে নাও — সেটাই Vercel-এ আপলোড করার ফাইল।</p>
+            <button class="btn btn-primary" type="button" id="btn-export-html">আপডেট করা HTML ডাউনলোড</button>
+            <button class="btn btn-ghost" type="button" id="btn-export-json">প্রশ্নের JSON ডাউনলোড</button>
+          </div>
+        </div>
+
+        <div class="add-card vercel-box">
+          <h2>Vercel-এ লাইভ করার পুরো ধাপ</h2>
+          <p class="sub">এই পেজটাই সম্পূর্ণ ওয়েবসাইট — একটাই ফাইল, আর কিছু লাগবে না।</p>
+          <ol>
+            <li>উপরে সব প্রশ্ন বসিয়ে <strong>“আপডেট করা HTML ডাউনলোড”</strong> চাপো — <code>index.html</code> নামে ফাইল নামবে। প্রশ্ন বদলাতে চাইলে প্রতিবার এই ধাপ থেকেই শুরু করো।</li>
+            <li><strong>vercel.com</strong>-এ গিয়ে GitHub / Google / ইমেইল দিয়ে ফ্রি অ্যাকাউন্ট খোলো ও লগইন করো।</li>
+            <li>ড্যাশবোর্ডে <strong>Add New → Project</strong> চাপো, তারপর ফাইল আপলোডের জায়গায় <code>index.html</code> ফাইলটা ড্র্যাগ-ড্রপ করো (অথবা একটা ফোল্ডারে ফাইলটা রেখে পুরো ফোল্ডারটা টেনে দাও)।</li>
+            <li>প্রজেক্টের নাম দাও, যেমন <code>sports-quiz</code>, তারপর <strong>Deploy</strong> চাপো। কোনো Build সেটিং বদলাতে হবে না।</li>
+            <li>১ মিনিটের মধ্যে তোমার লিংক তৈরি — যেমন <code>sports-quiz.vercel.app</code>। এই লিংকটাই শিক্ষার্থীদের দেবে। নিজে প্রশ্ন যোগ করতে হোম পেজের ডানদিকের কোণায় ছোট্ট <strong>“অ্যাডমিন”</strong> লেখায় ক্লিক করলেই প্যানেল খুলবে — চাইলে লিংকের শেষে <code>?admin</code> যোগ করেও খোলা যাবে।</li>
+            <li>পরে প্রশ্ন বদলালে: এই প্যানেলে বদলে আবার HTML নামিয়ে Vercel প্রজেক্টে নতুন করে Deploy করলেই লিংক একই থাকবে, প্রশ্ন আপডেট হয়ে যাবে।</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ============ QUIZ MODE ============ -->
+      <section id="view-quiz" class="view">
+        <button class="backlink" id="btn-quiz-back" type="button">← ক্যাটাগরিতে ফিরে যাও</button>
+        <div class="quiz-head">
+          <span class="catname" id="quiz-catname">খেলাধুলা</span>
+          <span class="progress-label" id="progress-label">প্রশ্ন ১ / ১০</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:10%"></div></div>
+
+        <div class="qcard" id="qcard">
+          <div class="timer-row">
+            <div class="timer-ring" id="timer-ring">
+              <svg width="76" height="76" viewBox="0 0 76 76">
+                <circle class="track" cx="38" cy="38" r="33" fill="none" stroke-width="7"></circle>
+                <circle class="fill" id="timer-circle" cx="38" cy="38" r="33" fill="none" stroke-width="7" stroke-linecap="round"></circle>
+              </svg>
+              <div class="timer-num" id="timer-num">১০</div>
+            </div>
+            <p class="timer-caption" id="timer-caption">উত্তর ভাবার সময় — <strong>১০ সেকেন্ড</strong><br />সময় শেষ হলে উত্তর নিজে থেকে দেখা যাবে।</p>
+          </div>
+
+          <p class="qnum" id="qnum">প্রশ্ন ১</p>
+          <p class="qtext" id="qtext"></p>
+
+          <div class="answer hidden-ans" id="answer-box">
+            <span class="placeholder" id="answer-placeholder">উত্তর এখনো লুকানো আছে…</span>
+            <span class="ans-label" style="display:none" id="ans-label">উত্তর:</span>
+            <span class="ans-text" id="ans-text"></span>
+          </div>
+
+          <div class="quiz-actions">
+            <button class="btn btn-amber" id="btn-reveal" type="button">উত্তর দেখাও</button>
+            <button class="btn btn-primary" id="btn-next" type="button">পরের প্রশ্ন →</button>
+          </div>
+        </div>
+
+        <div class="qcard done" id="done-card" style="display:none">
+          <h2>রাউন্ড শেষ!</h2>
+          <p id="done-text">খেলাধুলা ক্যাটাগরির সব প্রশ্নই দেখা হয়ে গেছে।</p>
+          <div class="quiz-actions">
+            <button class="btn btn-primary" id="btn-restart" type="button">আবার শুরু করো</button>
+            <button class="btn btn-ghost" id="btn-done-slides" type="button">সব প্রশ্ন একসাথে দেখো</button>
+            <button class="btn btn-ghost" id="btn-done-home" type="button">ক্যাটাগরিতে ফিরে যাও</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SLIDES / TEXT MODE ============ -->
+      <section id="view-slides" class="view">
+        <button class="backlink" id="btn-slides-back" type="button">← ক্যাটাগরিতে ফিরে যাও</button>
+        <div class="slides-head">
+          <h2 id="slides-title">খেলাধুলা — সব প্রশ্ন</h2>
+          <button class="btn btn-ghost" id="btn-toggle-answers" type="button">উত্তর লুকাও</button>
+        </div>
+        <p class="slides-sub" id="slides-sub"></p>
+        <div class="slide-list" id="slide-list"></div>
+      </section>
+
+    </main>
+
+    <!-- Question data lives in this JSON block so the Export button can
+         rewrite it into a downloadable, ready-to-redeploy HTML file. -->
+    <script type="application/json" id="quiz-data">
+{
+  "categories": [
+    { "id": "bangla",  "name": "বাংলা ব্যাকরণ", "mono": "বাং",  "monoClass": "m-bangla",  "desc": "ব্যাকরণ, সন্ধি, সমাস ও শব্দভান্ডার নিয়ে প্রশ্ন।", "questions": [] },
+    { "id": "english", "name": "ইংরেজি",       "mono": "En",   "monoClass": "m-english", "desc": "Tense, article, preposition ও অনুবাদ নিয়ে প্রশ্ন।", "questions": [] },
+    { "id": "gk",      "name": "সাধারণ জ্ঞান",  "mono": "জ্ঞান", "monoClass": "m-gk",      "desc": "বাংলাদেশ ও বিশ্বের সাধারণ জ্ঞান নিয়ে প্রশ্ন।", "questions": [] },
+    { "id": "sports",  "name": "খেলাধুলা",      "mono": "খেলা",  "monoClass": "m-sports",  "desc": "ফুটবল, ক্রিকেট ও অলিম্পিক নিয়ে প্রশ্ন।", "questions": [
+      { "q": "বিশ্বকাপ ফুটবল শুরু হয় কত সালে?", "a": "১৯৩০ সালে — প্রথম আসর বসে উরুগুয়েতে।" },
+      { "q": "আধুনিক অলিম্পিকের যাত্রা শুরু হয় কখন?", "a": "১৮৯৬ সালে — গ্রিসের এথেন্সে।" },
+      { "q": "ফুটবল বিশ্বকাপে সর্বাধিকবার চ্যাম্পিয়ন হয়েছে কোন দেশ?", "a": "ব্রাজিল — মোট ৫ বার।" },
+      { "q": "বাংলাদেশ ক্রিকেট দল প্রথম টেস্ট ম্যাচ খেলে কত সালে?", "a": "২০০০ সালে — ভারতের বিপক্ষে, ঢাকায়।" },
+      { "q": "একদিনের আন্তর্জাতিক (ওয়ানডে) ক্রিকেটে সর্বোচ্চ ব্যক্তিগত স্কোর কত?", "a": "২৬৪ রান — রোহিত শর্মা (ভারত), শ্রীলঙ্কার বিপক্ষে।" },
+      { "q": "শচীন টেন্ডুলকার আন্তর্জাতিক ক্রিকেটে মোট কতটি সেঞ্চুরি করেছেন?", "a": "১০০টি — টেস্ট ও ওয়ানডে মিলিয়ে।" },
+      { "q": "বাংলাদেশের জাতীয় খেলা কোনটি?", "a": "কাবাডি।" },
+      { "q": "টি-টোয়েন্টি ক্রিকেট বিশ্বকাপ প্রথম অনুষ্ঠিত হয় কত সালে?", "a": "২০০৭ সালে — দক্ষিণ আফ্রিকায়; চ্যাম্পিয়ন হয় ভারত।" },
+      { "q": "লিওনেল মেসি মোট কতবার ব্যালন ডি'অর জিতেছেন?", "a": "৮ বার — সর্বাধিক।" },
+      { "q": "অলিম্পিক পতাকায় মোট কয়টি বলয় (রিং) থাকে?", "a": "৫টি।" }
+    ] },
+    { "id": "history", "name": "ইতিহাস",        "mono": "ইতি",  "monoClass": "m-history", "desc": "বাংলাদেশ ও বিশ্বের ইতিহাস নিয়ে প্রশ্ন।", "questions": [] }
+  ]
+}
+    </script>
+
+    <script>
+      var DATA = JSON.parse(document.getElementById("quiz-data").textContent);
+      var CATEGORIES = DATA.categories;
+
+      var BN = ["০","১","২","৩","৪","৫","৬","৭","৮","৯"];
+      function bn(n) { return String(n).split("").map(function (c) { return /\d/.test(c) ? BN[+c] : c; }).join(""); }
+
+      function getCat(id) {
+        for (var i = 0; i < CATEGORIES.length; i++) if (CATEGORIES[i].id === id) return CATEGORIES[i];
+        return CATEGORIES[0];
+      }
+      var currentCatId = "sports";
+      function currentCat() { return getCat(currentCatId); }
+      function currentQuestions() { return currentCat().questions; }
+
+      var views = { home: document.getElementById("view-home"), quiz: document.getElementById("view-quiz"), slides: document.getElementById("view-slides"), admin: document.getElementById("view-admin") };
+      function show(name) {
+        for (var k in views) views[k].classList.toggle("active", k === name);
+        window.scrollTo(0, 0);
+      }
+
+      /* ---------- Home: category cards ---------- */
+      var catGrid = document.getElementById("cat-grid");
+      function renderHome() {
+        catGrid.innerHTML = "";
+        CATEGORIES.forEach(function (cat) {
+          var n = cat.questions.length;
+          var card = document.createElement("article");
+          card.className = "cat" + (n ? "" : " pending");
+
+          var top = document.createElement("div");
+          top.className = "cat-top";
+          var mono = document.createElement("span");
+          mono.className = "mono " + cat.monoClass;
+          mono.textContent = cat.mono;
+          var titleWrap = document.createElement("div");
+          var h = document.createElement("h2");
+          h.textContent = cat.name;
+          var badge = document.createElement("span");
+          badge.className = "badge" + (n ? " ready" : "");
+          badge.textContent = n ? bn(n) + "টি প্রশ্ন তৈরি" : "প্রশ্ন আসেনি";
+          titleWrap.appendChild(h);
+          titleWrap.appendChild(badge);
+          top.appendChild(mono);
+          top.appendChild(titleWrap);
+          card.appendChild(top);
+
+          var meta = document.createElement("p");
+          meta.className = "meta";
+          meta.textContent = n
+            ? cat.desc + " প্রতিটির জন্য ১০ সেকেন্ড।"
+            : "এই ক্যাটাগরিতে এখনো কোনো প্রশ্ন নেই।";
+          card.appendChild(meta);
+
+          if (n) {
+            var actions = document.createElement("div");
+            actions.className = "cat-actions";
+            var startBtn = document.createElement("button");
+            startBtn.className = "btn btn-primary";
+            startBtn.type = "button";
+            startBtn.textContent = "কুইজ শুরু করো";
+            startBtn.addEventListener("click", function () { startQuiz(cat.id); });
+            var slidesBtn = document.createElement("button");
+            slidesBtn.className = "btn btn-ghost";
+            slidesBtn.type = "button";
+            slidesBtn.textContent = "সব প্রশ্ন একসাথে";
+            slidesBtn.addEventListener("click", function () { openSlides(cat.id); });
+            actions.appendChild(startBtn);
+            actions.appendChild(slidesBtn);
+            card.appendChild(actions);
+          }
+          catGrid.appendChild(card);
+        });
+      }
+
+      /* ---------- Teacher panel: opened from the small "অ্যাডমিন" text
+           in the top-right corner of the home page (same page, no separate
+           page), or when the URL ends with ?admin (e.g. index.html?admin). ---------- */
+      document.getElementById("btn-admin-corner").addEventListener("click", function () { show("admin"); });
+      function hasAdminParam() {
+        try { return new URLSearchParams(window.location.search).has("admin"); }
+        catch (e) { return /[?&]admin\b/.test(window.location.search || ""); }
+      }
+      document.getElementById("btn-admin-back").addEventListener("click", function () { show("home"); });
+      var tabBulk = document.getElementById("tab-bulk");
+      var tabSingle = document.getElementById("tab-single");
+      var paneBulk = document.getElementById("pane-bulk");
+      var paneSingle = document.getElementById("pane-single");
+      function selectTab(which) {
+        tabBulk.classList.toggle("active", which === "bulk");
+        tabSingle.classList.toggle("active", which === "single");
+        paneBulk.classList.toggle("active", which === "bulk");
+        paneSingle.classList.toggle("active", which === "single");
+      }
+      tabBulk.addEventListener("click", function () { selectTab("bulk"); });
+      tabSingle.addEventListener("click", function () { selectTab("single"); });
+
+      /* ---------- Add-question form ---------- */
+      var addCatSel = document.getElementById("add-cat");
+      var bulkCatSel = document.getElementById("bulk-cat");
+      function fillCatSelect(sel) {
+        var prev = sel.value;
+        sel.innerHTML = "";
+        CATEGORIES.forEach(function (cat) {
+          var opt = document.createElement("option");
+          opt.value = cat.id;
+          opt.textContent = cat.name + " (" + bn(cat.questions.length) + "টি প্রশ্ন)";
+          sel.appendChild(opt);
+        });
+        if (prev && getCat(prev)) sel.value = prev;
+      }
+      function renderCatOptions() {
+        fillCatSelect(addCatSel);
+        fillCatSelect(bulkCatSel);
+      }
+      function syncAddedUI() {
+        var empty = document.getElementById("added-empty");
+        if (empty) empty.style.display = addedThisSession.length ? "none" : "";
+      }
+      function pushAddedItem(catName, q) {
+        addedList.classList.add("show");
+        var li = document.createElement("li");
+        var tag = document.createElement("span");
+        tag.className = "tag";
+        tag.textContent = catName;
+        var qt = document.createElement("span");
+        qt.textContent = q;
+        li.appendChild(tag);
+        li.appendChild(qt);
+        addedItems.appendChild(li);
+        syncAddedUI();
+      }
+
+      var feedback = document.getElementById("add-feedback");
+      var playAddedBtn = document.getElementById("btn-play-added");
+      var addedList = document.getElementById("added-list");
+      var addedItems = document.getElementById("added-items");
+      var addedThisSession = [];
+
+      function setFeedback(kind, text) {
+        feedback.className = "feedback" + (kind ? " " + kind : "");
+        feedback.textContent = text || "";
+      }
+
+      document.getElementById("add-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var cat = getCat(addCatSel.value);
+        var qEl = document.getElementById("add-q");
+        var aEl = document.getElementById("add-a");
+        var q = qEl.value.trim();
+        var a = aEl.value.trim();
+        if (!q) { setFeedback("err", "প্রশ্ন লেখা হয়নি — আগে প্রশ্নটা লিখে নাও।"); qEl.focus(); return; }
+        if (!a) { setFeedback("err", "উত্তর লেখা হয়নি — উত্তরটা লিখে নাও।"); aEl.focus(); return; }
+
+        cat.questions.push({ q: q, a: a });
+        addedThisSession.push({ catName: cat.name, q: q });
+
+        qEl.value = "";
+        aEl.value = "";
+        renderHome();
+        renderCatOptions();
+        addCatSel.value = cat.id;
+
+        setFeedback("ok", "যোগ হয়েছে! '" + cat.name + "' ক্যাটাগরিতে এখন মোট " + bn(cat.questions.length) + "টি প্রশ্ন।");
+        playAddedBtn.style.display = "";
+        playAddedBtn.onclick = function () { startQuiz(cat.id); };
+
+        pushAddedItem(cat.name, q);
+        qEl.focus();
+      });
+
+      /* ---------- Bulk paste: parse many questions at once ---------- */
+      var bulkText = document.getElementById("bulk-text");
+      var bulkFeedback = document.getElementById("bulk-feedback");
+      var bulkCount = document.getElementById("bulk-count");
+      var playBulkBtn = document.getElementById("btn-play-bulk");
+      function setBulkFeedback(kind, text) {
+        bulkFeedback.className = "feedback" + (kind ? " " + kind : "");
+        bulkFeedback.textContent = text || "";
+      }
+      function cleanLine(s) {
+        return s.replace(/^\s*(?:[০-৯0-9]+[\.\)।]\s*)/, "")
+                .replace(/^\s*(?:প্রশ্ন|উত্তর)\s*[:：]\s*/, "")
+                .trim();
+      }
+      function parseBulk(raw) {
+        var text = (raw || "").replace(/\r\n/g, "\n").trim();
+        if (!text) return { questions: [], skipped: 0 };
+        var questions = [], skipped = 0;
+        /* Format A: one per line as  প্রশ্ন | উত্তর */
+        var lines = text.split("\n");
+        var allPipe = lines.filter(function (l) { return l.trim(); }).every(function (l) { return l.indexOf("|") !== -1; });
+        if (allPipe && lines.some(function (l) { return l.indexOf("|") !== -1; })) {
+          lines.forEach(function (l) {
+            if (!l.trim()) return;
+            var parts = l.split("|");
+            var q = cleanLine(parts[0] || ""), a = cleanLine(parts.slice(1).join("|") || "");
+            if (q && a) questions.push({ q: q, a: a }); else skipped++;
+          });
+          return { questions: questions, skipped: skipped };
+        }
+        /* Format B: blocks separated by a blank line — line 1 = question, rest = answer */
+        var blocks = text.split(/\n\s*\n/);
+        blocks.forEach(function (block) {
+          var bl = block.split("\n").map(function (l) { return l.trim(); }).filter(Boolean);
+          if (!bl.length) return;
+          if (bl.length === 1) {
+            var line = bl[0];
+            if (line.indexOf("|") !== -1) {
+              var p = line.split("|");
+              var q2 = cleanLine(p[0] || ""), a2 = cleanLine(p.slice(1).join("|") || "");
+              if (q2 && a2) questions.push({ q: q2, a: a2 }); else skipped++;
+            } else { skipped++; }
+            return;
+          }
+          var q = cleanLine(bl[0]);
+          var a = bl.slice(1).map(cleanLine).join(" ").trim();
+          if (q && a) questions.push({ q: q, a: a }); else skipped++;
+        });
+        return { questions: questions, skipped: skipped };
+      }
+      function updateBulkCount() {
+        var parsed = parseBulk(bulkText.value);
+        if (!bulkText.value.trim()) {
+          bulkCount.textContent = "পেস্ট করলেই এখানে দেখা যাবে কয়টি প্রশ্ন পাওয়া গেছে।";
+        } else {
+          bulkCount.textContent = bn(parsed.questions.length) + "টি প্রশ্ন পাওয়া গেছে" + (parsed.skipped ? " — " + bn(parsed.skipped) + "টি ব্লক বাদ গেছে (উত্তর পাওয়া যায়নি)।" : " — সব ঠিক আছে, যোগ করতে পারো।");
+        }
+      }
+      bulkText.addEventListener("input", updateBulkCount);
+      document.getElementById("btn-bulk-clear").addEventListener("click", function () {
+        bulkText.value = ""; setBulkFeedback("", ""); updateBulkCount(); bulkText.focus();
+      });
+      document.getElementById("btn-bulk-sample").addEventListener("click", function () {
+        bulkText.value = "বাংলাদেশের জাতীয় খেলা কোনটি?\nকাবাডি\n\nবিশ্বকাপ ফুটবল শুরু হয় কত সালে?\n১৯৩০ সালে\n\nঅলিম্পিক পতাকায় কয়টি রিং থাকে? | ৫টি";
+        updateBulkCount(); setBulkFeedback("", "");
+      });
+      document.getElementById("bulk-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var cat = getCat(bulkCatSel.value);
+        var parsed = parseBulk(bulkText.value);
+        if (!parsed.questions.length) {
+          setBulkFeedback("err", "কোনো প্রশ্ন পাওয়া যায়নি — ফরম্যাটটা দেখে আবার পেস্ট করো: প্রশ্নের পরের লাইনে উত্তর, তারপর ফাঁকা লাইন।");
+          bulkText.focus(); return;
+        }
+        parsed.questions.forEach(function (item) {
+          cat.questions.push(item);
+          addedThisSession.push({ catName: cat.name, q: item.q });
+          pushAddedItem(cat.name, item.q);
+        });
+        bulkText.value = "";
+        updateBulkCount();
+        renderHome();
+        renderCatOptions();
+        bulkCatSel.value = cat.id;
+        addCatSel.value = cat.id;
+        setBulkFeedback("ok", "হয়ে গেছে! " + bn(parsed.questions.length) + "টি প্রশ্ন '" + cat.name + "' ক্যাটাগরিতে যোগ হয়েছে — এখন মোট " + bn(cat.questions.length) + "টি।" + (parsed.skipped ? " " + bn(parsed.skipped) + "টি ব্লকে উত্তর না থাকায় বাদ গেছে।" : ""));
+        playBulkBtn.style.display = "";
+        playBulkBtn.onclick = function () { startQuiz(cat.id); };
+      });
+
+      /* ---------- Export ---------- */
+      function download(filename, text, mime) {
+        var blob = new Blob([text], { type: mime + ";charset=utf-8" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 500);
+      }
+      function dataJSON() {
+        return JSON.stringify({ categories: CATEGORIES }, null, 2);
+      }
+      document.getElementById("btn-export-json").addEventListener("click", function () {
+        download("quiz-questions.json", dataJSON(), "application/json");
+      });
+      document.getElementById("btn-export-html").addEventListener("click", function () {
+        var dataEl = document.getElementById("quiz-data");
+        var original = dataEl.textContent;
+        /* Escape "</" so a typed question can never break the script block. */
+        dataEl.textContent = "\n" + dataJSON().replace(/<\//g, "<\\/") + "\n";
+        var html = "<!doctype html>\n" + document.documentElement.outerHTML;
+        dataEl.textContent = original;
+        download("index.html", html, "text/html");
+      });
+
+      /* ---------- Slides list ---------- */
+      var slideList = document.getElementById("slide-list");
+      function renderSlides() {
+        var cat = currentCat();
+        document.getElementById("slides-title").textContent = cat.name + " — সব প্রশ্ন";
+        document.getElementById("slides-sub").textContent =
+          bn(cat.questions.length) + "টি প্রশ্ন ও উত্তর একসাথে — প্রেজেন্টেশনের টেক্সট সংস্করণ। কুইজ মোডে খেলতে চাইলে ক্যাটাগরি থেকে \"কুইজ শুরু করো\" চাপো।";
+        slideList.innerHTML = "";
+        cat.questions.forEach(function (item, i) {
+          var div = document.createElement("div");
+          div.className = "slide-item";
+          div.innerHTML = '<span class="no"></span><div><p class="q"></p><p class="a"><strong>উত্তর:</strong> <span class="a-text"></span></p></div>';
+          div.querySelector(".no").textContent = bn(i + 1);
+          div.querySelector(".q").textContent = item.q;
+          div.querySelector(".a-text").textContent = item.a;
+          slideList.appendChild(div);
+        });
+      }
+      function openSlides(catId) {
+        currentCatId = catId;
+        renderSlides();
+        show("slides");
+      }
+      var answersShown = true;
+      var toggleBtn = document.getElementById("btn-toggle-answers");
+      toggleBtn.addEventListener("click", function () {
+        answersShown = !answersShown;
+        document.body.classList.toggle("answers-hidden", !answersShown);
+        toggleBtn.textContent = answersShown ? "উত্তর লুকাও" : "উত্তর দেখাও";
+      });
+
+      /* ---------- Quiz engine ---------- */
+      var DURATION = 10; /* seconds per question */
+      var CIRC = 2 * Math.PI * 33;
+      var circle = document.getElementById("timer-circle");
+      circle.style.strokeDasharray = CIRC;
+      circle.style.strokeDashoffset = 0;
+
+      var idx = 0, remaining = DURATION, timerId = null, revealed = false;
+
+      var el = {
+        catname: document.getElementById("quiz-catname"),
+        label: document.getElementById("progress-label"),
+        fill: document.getElementById("progress-fill"),
+        ring: document.getElementById("timer-ring"),
+        num: document.getElementById("timer-num"),
+        caption: document.getElementById("timer-caption"),
+        qnum: document.getElementById("qnum"),
+        qtext: document.getElementById("qtext"),
+        box: document.getElementById("answer-box"),
+        placeholder: document.getElementById("answer-placeholder"),
+        ansLabel: document.getElementById("ans-label"),
+        ansText: document.getElementById("ans-text"),
+        reveal: document.getElementById("btn-reveal"),
+        next: document.getElementById("btn-next"),
+        qcard: document.getElementById("qcard"),
+        done: document.getElementById("done-card"),
+        doneText: document.getElementById("done-text")
+      };
+
+      function stopTimer() { if (timerId) { clearInterval(timerId); timerId = null; } }
+
+      function paintTimer() {
+        el.num.textContent = bn(Math.ceil(remaining));
+        circle.style.strokeDashoffset = CIRC * (1 - remaining / DURATION);
+        el.ring.classList.toggle("low", remaining <= 3.05);
+      }
+
+      function revealAnswer(auto) {
+        if (revealed) return;
+        revealed = true;
+        stopTimer();
+        el.box.classList.remove("hidden-ans");
+        el.box.classList.add("revealed");
+        el.placeholder.style.display = "none";
+        el.ansLabel.style.display = "";
+        el.ansText.textContent = currentQuestions()[idx].a;
+        el.reveal.disabled = true;
+        el.caption.innerHTML = auto
+          ? "সময় শেষ! উত্তর দেখানো হলো। পরের প্রশ্নে যেতে <strong>\"পরের প্রশ্ন\"</strong> চাপো।"
+          : "উত্তর দেখানো হলো। পরের প্রশ্নে যেতে <strong>\"পরের প্রশ্ন\"</strong> চাপো।";
+      }
+
+      function startTimer() {
+        stopTimer();
+        timerId = setInterval(function () {
+          remaining = Math.max(0, remaining - 0.1);
+          paintTimer();
+          if (remaining <= 0) revealAnswer(true);
+        }, 100);
+      }
+
+      function loadQuestion() {
+        var qs = currentQuestions();
+        revealed = false;
+        remaining = DURATION;
+        el.qcard.style.display = "";
+        el.done.style.display = "none";
+        el.catname.textContent = currentCat().name;
+        el.label.textContent = "প্রশ্ন " + bn(idx + 1) + " / " + bn(qs.length);
+        el.fill.style.width = ((idx + 1) / qs.length * 100) + "%";
+        el.qnum.textContent = "প্রশ্ন " + bn(idx + 1);
+        el.qtext.textContent = qs[idx].q;
+        el.box.classList.add("hidden-ans");
+        el.box.classList.remove("revealed");
+        el.placeholder.style.display = "";
+        el.ansLabel.style.display = "none";
+        el.ansText.textContent = "";
+        el.reveal.disabled = false;
+        el.next.textContent = idx === qs.length - 1 ? "শেষ করো ✓" : "পরের প্রশ্ন →";
+        el.caption.innerHTML = "উত্তর ভাবার সময় — <strong>১০ সেকেন্ড</strong><br />সময় শেষ হলে উত্তর নিজে থেকে দেখা যাবে।";
+        paintTimer();
+        startTimer();
+      }
+
+      function startQuiz(catId) {
+        if (catId) currentCatId = catId;
+        if (!currentQuestions().length) { show("home"); return; }
+        idx = 0;
+        show("quiz");
+        loadQuestion();
+      }
+
+      el.reveal.addEventListener("click", function () { revealAnswer(false); });
+      el.next.addEventListener("click", function () {
+        stopTimer();
+        var qs = currentQuestions();
+        if (idx < qs.length - 1) { idx++; loadQuestion(); }
+        else {
+          el.qcard.style.display = "none";
+          el.done.style.display = "";
+          el.doneText.textContent = currentCat().name + " ক্যাটাগরির " + bn(qs.length) + "টি প্রশ্নই দেখা হয়ে গেছে।";
+          el.label.textContent = "প্রশ্ন " + bn(qs.length) + " / " + bn(qs.length);
+          el.fill.style.width = "100%";
+        }
+      });
+      document.addEventListener("keydown", function (e) {
+        if (!views.quiz.classList.contains("active")) return;
+        if (e.key === "ArrowRight" && el.qcard.style.display !== "none") el.next.click();
+      });
+
+      document.getElementById("btn-quiz-back").addEventListener("click", function () { stopTimer(); show("home"); });
+      document.getElementById("btn-slides-back").addEventListener("click", function () { show("home"); });
+      document.getElementById("btn-restart").addEventListener("click", function () { startQuiz(); });
+      document.getElementById("btn-done-slides").addEventListener("click", function () { openSlides(currentCatId); });
+      document.getElementById("btn-done-home").addEventListener("click", function () { show("home"); });
+
+      /* ---------- Init ---------- */
+      renderHome();
+      renderCatOptions();
+      syncAddedUI();
+      if (hasAdminParam()) show("admin");
+    </script>
+  </body>
+</html>
