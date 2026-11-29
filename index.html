@@ -124,32 +124,27 @@
 
       .note { margin-top: 22px; color: var(--ink-soft); font-size: .95rem; }
 
-      /* ---------- Admin / teacher panel (opened via corner "অ্যাডমিন" text or ?admin) ---------- */
-      .admin-head h2 { font-size: 1.8rem; margin: 4px 0 4px; }
-      .admin-head .sub { color: var(--ink-soft); margin: 0 0 6px; max-width: 38rem; }
+      /* ---------- Admin panel ---------- */
+      .admin-head { border-bottom: 1px solid var(--line); padding-bottom: 16px; }
+      .admin-head h2 { font-size: 1.75rem; margin: 4px 0 2px; letter-spacing: -.01em; }
+      .admin-head .sub { color: var(--ink-soft); margin: 0; font-size: .98rem; }
       .admin-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; }
       .admin-tab {
-        font: inherit; font-weight: 700; font-size: .98rem; cursor: pointer;
-        padding: 10px 18px; border-radius: 999px; min-height: 44px;
-        border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+        font: inherit; font-weight: 600; font-size: .95rem; cursor: pointer;
+        padding: 9px 16px; border-radius: 999px; min-height: 40px;
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink-soft);
       }
+      .admin-tab:hover { color: var(--ink); border-color: var(--ink-soft); }
       .admin-tab.active { background: var(--green); border-color: var(--green); color: #fff; }
       .admin-pane { display: none; }
       .admin-pane.active { display: block; }
-      .format-box {
-        background: var(--surface-2); border-radius: 12px; padding: 14px 16px; margin: 0 0 16px;
-        font-size: .94rem;
-      }
-      .format-box p { margin: 0 0 8px; }
+      .format-box { margin: 0 0 16px; }
+      .format-box .format-label { font-size: .85rem; font-weight: 700; color: var(--ink-soft); margin: 0 0 8px; }
       .format-box pre {
-        margin: 0; white-space: pre-wrap; word-break: break-word; font-family: inherit;
-        background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; line-height: 1.6;
+        margin: 0; white-space: pre-wrap; word-break: break-word; font-family: inherit; font-size: .94rem;
+        background: var(--surface-2); border-radius: 10px; padding: 12px 14px; line-height: 1.6; color: var(--ink-soft);
       }
-      .bulk-count { color: var(--ink-soft); font-size: .92rem; margin: 6px 0 0; }
-      .vercel-box { margin-top: 28px; }
-      .vercel-box ol { margin: 8px 0 0; padding-left: 22px; }
-      .vercel-box li { margin-bottom: 6px; }
-      .vercel-box code { background: var(--surface-2); padding: 1px 7px; border-radius: 6px; font-size: .92em; }
+      .bulk-count { color: var(--ink-soft); font-size: .9rem; margin: 6px 0 0; min-height: 1.4em; }
 
       /* ---------- Add-question form ---------- */
       .add-card {
@@ -185,10 +180,9 @@
       }
       .added-list .tag { font-weight: 700; color: var(--green); flex: none; }
       .export-row {
-        margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line);
         display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
       }
-      .export-row .hint { color: var(--ink-soft); font-size: .92rem; flex: 1 1 220px; margin: 0; }
+      .section-label { font-size: .85rem; font-weight: 700; color: var(--ink-soft); margin: 0 0 12px; }
 
       /* ---------- Quiz ---------- */
       .quiz-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
@@ -287,27 +281,27 @@
         <div class="cat-grid" id="cat-grid"></div>
       </section>
 
-      <!-- ============ TEACHER / ADMIN PANEL ============ -->
+      <!-- ============ ADMIN PANEL ============ -->
       <section id="view-admin" class="view">
-        <button class="backlink" id="btn-admin-back" type="button">← কুইজে ফিরে যাও</button>
+        <button class="backlink" id="btn-admin-back" type="button">← ফিরে যান</button>
         <div class="admin-head">
-          <h2>শিক্ষক প্যানেল — প্রশ্ন পরিচালনা</h2>
-          <p class="sub">হোম পেজের ডানদিকের কোণায় থাকা ছোট্ট <strong>“অ্যাডমিন”</strong> লেখায় ক্লিক করলেই এই প্যানেল খোলে — আলাদা কোনো পেজ নেই, একই পেজের ভেতরেই সব। এখান থেকে একটা করে বা একসাথে অনেকগুলো প্রশ্ন বসাতে পারো। যোগ করা প্রশ্ন সাথে সাথে কুইজে চলে আসবে।</p>
+          <h2>অ্যাডমিন প্যানেল</h2>
+          <p class="sub">প্রশ্ন যোগ ও পরিচালনা</p>
         </div>
 
         <div class="admin-tabs" role="tablist">
-          <button class="admin-tab active" id="tab-bulk" type="button">একসাথে সব প্রশ্ন বসাও</button>
-          <button class="admin-tab" id="tab-single" type="button">একটা করে যোগ করো</button>
+          <button class="admin-tab active" id="tab-bulk" type="button">একসাথে যোগ করুন</button>
+          <button class="admin-tab" id="tab-single" type="button">একটি করে যোগ করুন</button>
         </div>
 
         <!-- Bulk paste pane -->
         <div class="admin-pane active" id="pane-bulk">
           <div class="add-card">
-            <h2>একসাথে কপি-পেস্ট করে প্রশ্ন বসাও</h2>
-            <p class="sub">Word, নোট বা যেকোনো জায়গা থেকে সব প্রশ্ন একবারে কপি করে নিচের বাক্সে পেস্ট করো — এক ক্লিকেই সবগুলো কুইজে চলে আসবে। ১০০টি প্রশ্নও একবারে বসানো যাবে।</p>
+            <h2>একসাথে প্রশ্ন যোগ করুন</h2>
+            <p class="sub">সব প্রশ্ন নিচের ঘরে পেস্ট করুন।</p>
 
             <div class="format-box">
-              <p><strong>কীভাবে সাজাবে:</strong> প্রতিটা প্রশ্নের জন্য প্রথম লাইনে প্রশ্ন, পরের লাইনে উত্তর, তারপর একটা ফাঁকা লাইন দিয়ে পরের প্রশ্ন। অথবা প্রতি লাইনে <strong>প্রশ্ন | উত্তর</strong> এভাবেও লেখা যাবে।</p>
+              <p class="format-label">ফরম্যাট</p>
               <pre>বাংলাদেশের জাতীয় খেলা কোনটি?
 কাবাডি
 
@@ -319,19 +313,19 @@
 
             <form id="bulk-form" novalidate>
               <div class="field">
-                <label for="bulk-cat">কোন ক্যাটাগরিতে বসাবে?</label>
+                <label for="bulk-cat">ক্যাটাগরি</label>
                 <select id="bulk-cat"></select>
               </div>
               <div class="field">
-                <label for="bulk-text">সব প্রশ্ন এখানে পেস্ট করো</label>
-                <textarea id="bulk-text" rows="12" placeholder="এখানে সব প্রশ্ন কপি-পেস্ট করো…"></textarea>
-                <p class="bulk-count" id="bulk-count">পেস্ট করলেই এখানে দেখা যাবে কয়টি প্রশ্ন পাওয়া গেছে।</p>
+                <label for="bulk-text">প্রশ্ন ও উত্তর</label>
+                <textarea id="bulk-text" rows="12" placeholder="এখানে পেস্ট করুন…"></textarea>
+                <p class="bulk-count" id="bulk-count"></p>
               </div>
               <div class="form-actions">
-                <button class="btn btn-primary" type="submit">সব প্রশ্ন যোগ করো</button>
-                <button class="btn btn-ghost" type="button" id="btn-bulk-sample">নমুনা দিয়ে দেখো</button>
-                <button class="btn btn-ghost" type="button" id="btn-bulk-clear">বাক্স খালি করো</button>
-                <button class="btn btn-ghost" type="button" id="btn-play-bulk" style="display:none">এই ক্যাটাগরির কুইজ শুরু করো</button>
+                <button class="btn btn-primary" type="submit">যোগ করুন</button>
+                <button class="btn btn-ghost" type="button" id="btn-bulk-sample">নমুনা দেখুন</button>
+                <button class="btn btn-ghost" type="button" id="btn-bulk-clear">মুছে ফেলুন</button>
+                <button class="btn btn-ghost" type="button" id="btn-play-bulk" style="display:none">কুইজ শুরু করুন</button>
               </div>
               <p class="feedback" id="bulk-feedback" role="status"></p>
             </form>
@@ -341,8 +335,8 @@
         <!-- Single add pane -->
         <div class="admin-pane" id="pane-single">
           <div class="add-card">
-            <h2>প্রশ্ন যোগ করুন</h2>
-            <p class="sub">ক্যাটাগরি বেছে নিয়ে প্রশ্ন আর উত্তর লিখলেই সেটা সাথে সাথে কুইজে চলে আসবে — ওই ক্যাটাগরির কার্ডে "কুইজ শুরু করো" বাটন চালু হয়ে যাবে।</p>
+            <h2>নতুন প্রশ্ন</h2>
+            <p class="sub">ক্যাটাগরি নির্বাচন করে প্রশ্ন ও উত্তর লিখুন।</p>
 
             <form id="add-form" novalidate>
               <div class="field">
@@ -351,15 +345,15 @@
               </div>
               <div class="field">
                 <label for="add-q">প্রশ্ন</label>
-                <textarea id="add-q" rows="2" placeholder="যেমন: বাংলাদেশের জাতীয় খেলা কোনটি?"></textarea>
+                <textarea id="add-q" rows="2" placeholder="প্রশ্ন লিখুন"></textarea>
               </div>
               <div class="field">
                 <label for="add-a">উত্তর</label>
-                <textarea id="add-a" rows="2" placeholder="যেমন: কাবাডি।"></textarea>
+                <textarea id="add-a" rows="2" placeholder="উত্তর লিখুন"></textarea>
               </div>
               <div class="form-actions">
-                <button class="btn btn-primary" type="submit">প্রশ্ন যোগ করো</button>
-                <button class="btn btn-ghost" type="button" id="btn-play-added" style="display:none">এই ক্যাটাগরির কুইজ শুরু করো</button>
+                <button class="btn btn-primary" type="submit">যোগ করুন</button>
+                <button class="btn btn-ghost" type="button" id="btn-play-added" style="display:none">কুইজ শুরু করুন</button>
               </div>
               <p class="feedback" id="add-feedback" role="status"></p>
             </form>
@@ -367,30 +361,19 @@
         </div>
 
         <div class="add-card">
+          <p class="section-label">যোগ করা প্রশ্ন</p>
           <div class="added-list" id="added-list" style="margin-top:0">
-            <h3>এই সেশনে যোগ করা প্রশ্ন</h3>
             <ul id="added-items"></ul>
           </div>
-          <p class="sub" id="added-empty" style="margin:0">এই সেশনে এখনো কোনো প্রশ্ন যোগ করা হয়নি। উপরে Bulk পেস্ট বা একটা করে যোগ করলেই এখানে তালিকা দেখা যাবে।</p>
-
-          <div class="export-row">
-            <p class="hint">যোগ করা প্রশ্ন শুধু এই পেজ খোলা থাকা পর্যন্ত থাকে। স্থায়ীভাবে রাখতে নিচের বাটনে আপডেট করা HTML নামিয়ে নাও — সেটাই Vercel-এ আপলোড করার ফাইল।</p>
-            <button class="btn btn-primary" type="button" id="btn-export-html">আপডেট করা HTML ডাউনলোড</button>
-            <button class="btn btn-ghost" type="button" id="btn-export-json">প্রশ্নের JSON ডাউনলোড</button>
-          </div>
+          <p class="sub" id="added-empty" style="margin:0">এখনো কোনো প্রশ্ন যোগ করা হয়নি।</p>
         </div>
 
-        <div class="add-card vercel-box">
-          <h2>Vercel-এ লাইভ করার পুরো ধাপ</h2>
-          <p class="sub">এই পেজটাই সম্পূর্ণ ওয়েবসাইট — একটাই ফাইল, আর কিছু লাগবে না।</p>
-          <ol>
-            <li>উপরে সব প্রশ্ন বসিয়ে <strong>“আপডেট করা HTML ডাউনলোড”</strong> চাপো — <code>index.html</code> নামে ফাইল নামবে। প্রশ্ন বদলাতে চাইলে প্রতিবার এই ধাপ থেকেই শুরু করো।</li>
-            <li><strong>vercel.com</strong>-এ গিয়ে GitHub / Google / ইমেইল দিয়ে ফ্রি অ্যাকাউন্ট খোলো ও লগইন করো।</li>
-            <li>ড্যাশবোর্ডে <strong>Add New → Project</strong> চাপো, তারপর ফাইল আপলোডের জায়গায় <code>index.html</code> ফাইলটা ড্র্যাগ-ড্রপ করো (অথবা একটা ফোল্ডারে ফাইলটা রেখে পুরো ফোল্ডারটা টেনে দাও)।</li>
-            <li>প্রজেক্টের নাম দাও, যেমন <code>sports-quiz</code>, তারপর <strong>Deploy</strong> চাপো। কোনো Build সেটিং বদলাতে হবে না।</li>
-            <li>১ মিনিটের মধ্যে তোমার লিংক তৈরি — যেমন <code>sports-quiz.vercel.app</code>। এই লিংকটাই শিক্ষার্থীদের দেবে। নিজে প্রশ্ন যোগ করতে হোম পেজের ডানদিকের কোণায় ছোট্ট <strong>“অ্যাডমিন”</strong> লেখায় ক্লিক করলেই প্যানেল খুলবে — চাইলে লিংকের শেষে <code>?admin</code> যোগ করেও খোলা যাবে।</li>
-            <li>পরে প্রশ্ন বদলালে: এই প্যানেলে বদলে আবার HTML নামিয়ে Vercel প্রজেক্টে নতুন করে Deploy করলেই লিংক একই থাকবে, প্রশ্ন আপডেট হয়ে যাবে।</li>
-          </ol>
+        <div class="add-card">
+          <p class="section-label">ডাউনলোড</p>
+          <div class="export-row">
+            <button class="btn btn-primary" type="button" id="btn-export-html">HTML ডাউনলোড</button>
+            <button class="btn btn-ghost" type="button" id="btn-export-json">JSON ডাউনলোড</button>
+          </div>
         </div>
       </section>
 
@@ -554,9 +537,7 @@
         });
       }
 
-      /* ---------- Teacher panel: opened from the small "অ্যাডমিন" text
-           in the top-right corner of the home page (same page, no separate
-           page), or when the URL ends with ?admin (e.g. index.html?admin). ---------- */
+      /* ---------- Admin panel ---------- */
       document.getElementById("btn-admin-corner").addEventListener("click", function () { show("admin"); });
       function hasAdminParam() {
         try { return new URLSearchParams(window.location.search).has("admin"); }
@@ -630,8 +611,8 @@
         var aEl = document.getElementById("add-a");
         var q = qEl.value.trim();
         var a = aEl.value.trim();
-        if (!q) { setFeedback("err", "প্রশ্ন লেখা হয়নি — আগে প্রশ্নটা লিখে নাও।"); qEl.focus(); return; }
-        if (!a) { setFeedback("err", "উত্তর লেখা হয়নি — উত্তরটা লিখে নাও।"); aEl.focus(); return; }
+        if (!q) { setFeedback("err", "প্রশ্ন লিখুন।"); qEl.focus(); return; }
+        if (!a) { setFeedback("err", "উত্তর লিখুন।"); aEl.focus(); return; }
 
         cat.questions.push({ q: q, a: a });
         addedThisSession.push({ catName: cat.name, q: q });
@@ -642,7 +623,7 @@
         renderCatOptions();
         addCatSel.value = cat.id;
 
-        setFeedback("ok", "যোগ হয়েছে! '" + cat.name + "' ক্যাটাগরিতে এখন মোট " + bn(cat.questions.length) + "টি প্রশ্ন।");
+        setFeedback("ok", "যোগ করা হয়েছে। '" + cat.name + "' ক্যাটাগরিতে এখন মোট " + bn(cat.questions.length) + "টি প্রশ্ন।");
         playAddedBtn.style.display = "";
         playAddedBtn.onclick = function () { startQuiz(cat.id); };
 
@@ -703,9 +684,9 @@
       function updateBulkCount() {
         var parsed = parseBulk(bulkText.value);
         if (!bulkText.value.trim()) {
-          bulkCount.textContent = "পেস্ট করলেই এখানে দেখা যাবে কয়টি প্রশ্ন পাওয়া গেছে।";
+          bulkCount.textContent = "";
         } else {
-          bulkCount.textContent = bn(parsed.questions.length) + "টি প্রশ্ন পাওয়া গেছে" + (parsed.skipped ? " — " + bn(parsed.skipped) + "টি ব্লক বাদ গেছে (উত্তর পাওয়া যায়নি)।" : " — সব ঠিক আছে, যোগ করতে পারো।");
+          bulkCount.textContent = bn(parsed.questions.length) + "টি প্রশ্ন পাওয়া গেছে" + (parsed.skipped ? " — " + bn(parsed.skipped) + "টি বাদ গেছে (উত্তর পাওয়া যায়নি)।" : "।");
         }
       }
       bulkText.addEventListener("input", updateBulkCount);
@@ -721,7 +702,7 @@
         var cat = getCat(bulkCatSel.value);
         var parsed = parseBulk(bulkText.value);
         if (!parsed.questions.length) {
-          setBulkFeedback("err", "কোনো প্রশ্ন পাওয়া যায়নি — ফরম্যাটটা দেখে আবার পেস্ট করো: প্রশ্নের পরের লাইনে উত্তর, তারপর ফাঁকা লাইন।");
+          setBulkFeedback("err", "কোনো প্রশ্ন পাওয়া যায়নি। ফরম্যাট অনুযায়ী আবার পেস্ট করুন।");
           bulkText.focus(); return;
         }
         parsed.questions.forEach(function (item) {
@@ -735,7 +716,7 @@
         renderCatOptions();
         bulkCatSel.value = cat.id;
         addCatSel.value = cat.id;
-        setBulkFeedback("ok", "হয়ে গেছে! " + bn(parsed.questions.length) + "টি প্রশ্ন '" + cat.name + "' ক্যাটাগরিতে যোগ হয়েছে — এখন মোট " + bn(cat.questions.length) + "টি।" + (parsed.skipped ? " " + bn(parsed.skipped) + "টি ব্লকে উত্তর না থাকায় বাদ গেছে।" : ""));
+        setBulkFeedback("ok", bn(parsed.questions.length) + "টি প্রশ্ন যোগ করা হয়েছে। '" + cat.name + "' ক্যাটাগরিতে এখন মোট " + bn(cat.questions.length) + "টি প্রশ্ন।" + (parsed.skipped ? " " + bn(parsed.skipped) + "টি ব্লকে উত্তর না থাকায় বাদ গেছে।" : ""));
         playBulkBtn.style.display = "";
         playBulkBtn.onclick = function () { startQuiz(cat.id); };
       });
